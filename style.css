@@ -1,0 +1,131 @@
+:root{
+  --ig-blue:#0095f6;
+  --ig-border:#dbdbdb;
+  --ig-bg:#fafafa;
+  --ig-text:#262626;
+  --ig-muted:#8e8e8e;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--ig-bg);
+  color:var(--ig-text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:14px;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px 16px;
+}
+.page{width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid var(--ig-border);border-radius:1px;padding:30px 34px}
+.card[hidden]{display:none}
+
+.brand{margin:6px 0 22px;text-align:center}
+.brand svg{width:172px;height:auto;display:block;margin:0 auto;overflow:visible}
+.brand text{
+  font-family:"Segoe Script","Brush Script MT","Lucida Handwriting","Apple Chancery",cursive;
+  font-size:44px;
+  fill:#262626;
+  letter-spacing:.4px;
+}
+
+.field{position:relative;margin-bottom:6px}
+.field input{
+  width:100%;
+  height:38px;
+  padding:14px 8px 2px;
+  font-size:13px;
+  background:#fafafa;
+  border:1px solid var(--ig-border);
+  border-radius:3px;
+  color:var(--ig-text);
+  outline:none;
+  font-family:inherit;
+}
+.field input:focus{border-color:#a8a8a8;background:#fff}
+.field label{
+  position:absolute;
+  left:9px;
+  top:11px;
+  font-size:12px;
+  color:var(--ig-muted);
+  pointer-events:none;
+  transform-origin:left top;
+  transition:transform .1s ease;
+  max-width:calc(100% - 62px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label{transform:translateY(-8px) scale(.83)}
+.field.pw input{padding-right:64px}
+.reveal{
+  position:absolute;right:8px;top:0;height:100%;
+  border:0;background:none;color:var(--ig-text);
+  font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;
+}
+
+.btn{
+  width:100%;height:32px;margin-top:10px;
+  border:0;border-radius:8px;
+  background:var(--ig-blue);color:#fff;
+  font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;
+}
+.btn:disabled{opacity:.45;cursor:default}
+
+.or{display:flex;align-items:center;gap:16px;margin:20px 0 16px;color:var(--ig-muted);font-size:12px;font-weight:600}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--ig-border)}
+
+.fb{display:flex;align-items:center;justify-content:center;gap:8px;color:#385185;font-weight:600;text-decoration:none;font-size:14px}
+.fb svg{width:20px;height:20px;flex:none}
+.forgot{display:block;text-align:center;margin-top:16px;color:#00376b;font-size:12px;text-decoration:none}
+
+.save{text-align:center;padding:26px 24px}
+.avatar{
+  width:76px;height:76px;border-radius:50%;margin:0 auto 14px;
+  display:grid;place-items:center;color:#fff;font-size:30px;font-weight:600;
+  background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 62%,#962fbf 82%,#4f5bd5);
+}
+.save-title{font-size:14px;margin:0 0 18px}
+.save-title strong{font-weight:600}
+.link{background:none;border:0;color:var(--ig-blue);font-weight:600;font-size:14px;cursor:pointer;margin-top:14px;padding:6px;font-family:inherit}
+
+.signup{text-align:center;padding:20px 24px}
+.signup p{margin:0}
+.signup a{color:var(--ig-blue);font-weight:600;text-decoration:none}
+
+.apps{text-align:center;color:var(--ig-muted);font-size:13px}
+.apps p{margin:12px 0 10px}
+.badges{display:flex;gap:8px;justify-content:center}
+.badge{
+  border:1px solid var(--ig-border);background:#fff;color:#4a4a4a;
+  border-radius:6px;padding:6px 12px;font-size:11px;font-weight:600;
+}
+
+.foot{text-align:center;color:var(--ig-muted);font-size:11px;margin-top:12px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;margin-bottom:10px}
+.foot p{margin:0}
+
+.overlay{position:fixed;inset:0;background:rgba(250,250,250,.94);display:grid;place-items:center;z-index:9}
+.overlay[hidden]{display:none}
+.ovbox{text-align:center;color:var(--ig-text);font-size:14px}
+.spin{
+  width:32px;height:32px;margin:0 auto 14px;border-radius:50%;
+  border:3px solid #dbdbdb;border-top-color:#0095f6;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:450px){
+  body{padding:0;align-items:flex-start}
+  .page{max-width:none}
+  .card{border-left:0;border-right:0;border-radius:0;padding:26px 22px}
+  .stack{gap:0}
+  .card + .card{border-top:0}
+  .foot{padding:0 16px 24px}
+}
